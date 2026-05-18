@@ -1,0 +1,9 @@
+/**:
+  ros__parameters:
+    frame_id: map
+    child_frame_id: base_link
+    warning_altitude_min_m: 5.0
+    warning_altitude_max_m: 20.0
+    warning_speed_m_s: 8.0
+    report_every_n_messages: 10
+    status_publish_period: 5
