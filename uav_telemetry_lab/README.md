@@ -33,15 +33,13 @@
 ## Как встроить пакет в существующий workspace проекта
 
 ```bash
-cd /home/amitryd/diplom
-cp -r labs/lab_ros2_telemetry_student_files/uav_telemetry_lab \
-  gazebo_harmonic_ardupilot/ros2_ws/src/
+cp -r uav_telemetry_lab gazebo_harmonic_ardupilot/ros2_ws/src/
 ```
 
 ## Сборка
 
 ```bash
-cd /home/amitryd/diplom/gazebo_harmonic_ardupilot/ros2_ws
+cd gazebo_harmonic_ardupilot/ros2_ws
 source /opt/ros/humble/setup.bash
 colcon build --packages-select terrain_mapping_system uav_telemetry_lab
 source install/setup.bash
@@ -52,21 +50,21 @@ source install/setup.bash
 Терминал 1:
 
 ```bash
-cd /home/amitryd/diplom/gazebo_harmonic_ardupilot
+cd gazebo_harmonic_ardupilot
 ./run_with_ardupilot.sh
 ```
 
 Терминал 2:
 
 ```bash
-cd /home/amitryd/diplom/gazebo_harmonic_ardupilot
+cd gazebo_harmonic_ardupilot
 ./run_ardupilot_sitl.sh
 ```
 
 Терминал 3:
 
 ```bash
-cd /home/amitryd/diplom/gazebo_harmonic_ardupilot/ros2_ws
+cd gazebo_harmonic_ardupilot/ros2_ws
 source /opt/ros/humble/setup.bash
 source install/setup.bash
 ros2 launch uav_telemetry_lab telemetry_processing.launch.py
@@ -93,29 +91,3 @@ ros2 topic echo /lab/telemetry/status
   - обработанную телеметрию `nav_msgs/Odometry` в `/lab/telemetry/processed`
   - предупреждения `std_msgs/String` в `/lab/telemetry/warning`
   - сводный статус `std_msgs/String` в `/lab/telemetry/status`
-
-## Что именно реализует студент
-
-Самостоятельная часть теперь разбита на несколько методов, а не на один короткий фрагмент:
-
-- `_extract_pose_sample(...)`
-- `_compute_velocity(...)`
-- `_fill_odometry(...)`
-- `_build_warning_text(...)`
-- `_build_status_text(...)`
-
-За счет этого студенту приходится писать заметно больше кода, но структура node, launch и интеграция с проектом уже подготовлены.
-
-## Эталонный файл для преподавателя
-
-Для проверки добавлен файл:
-
-```text
-teacher_reference/telemetry_processor_solution.py
-```
-
-Он содержит полностью реализованный вариант того же узла. Его удобно использовать как образец при проверке студенческого решения или для быстрого сравнения с файлом:
-
-```text
-uav_telemetry_lab/uav_telemetry_lab/nodes/telemetry_processor.py
-```
